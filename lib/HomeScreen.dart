@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:simple_auth/minggu12/SiswaListScreen.dart';
 
 class HomeScreen extends StatefulWidget {
   final User user;
@@ -150,6 +151,9 @@ class _HomeScreenState extends State<HomeScreen>
 
                   // ── Info Card ──────────────────────────────────────────
                   _buildInfoCard(),
+                  const SizedBox(height: 28),
+
+                  _buildSiswaButton(),
                   const SizedBox(height: 28),
 
                   // ── Logout Button ──────────────────────────────────────
@@ -327,7 +331,7 @@ class _HomeScreenState extends State<HomeScreen>
             label: 'User ID',
             value: widget.user.uid.substring(0, 12) + '...',
           ),
-          
+
           _buildInfoRow(
             icon: Icons.calendar_today,
             label: 'Created At',
@@ -341,7 +345,7 @@ class _HomeScreenState extends State<HomeScreen>
   Widget _buildInfoRow({
     required IconData icon,
     required String label,
-    required String value,  
+    required String value,
     Color? valueColor,
   }) {
     return Row(
@@ -401,6 +405,30 @@ class _HomeScreenState extends State<HomeScreen>
         style: OutlinedButton.styleFrom(
           foregroundColor: Colors.redAccent,
           side: const BorderSide(color: Colors.redAccent, width: 1.5),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+          textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSiswaButton() {
+    return SizedBox(
+      height: 52,
+      child: ElevatedButton.icon(
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => SiswaListScreen()),
+          );
+        },
+        icon: const Icon(Icons.people_alt_rounded, size: 20),
+        label: const Text('Data Siswa'),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: _primary,
+          foregroundColor: Colors.white,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
           ),
